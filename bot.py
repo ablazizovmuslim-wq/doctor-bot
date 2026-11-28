@@ -1583,7 +1583,11 @@ async def cb_lang(cb: CallbackQuery, state: FSMContext):
     save_user(cb, lang)
     await cb.answer()
     await cb.message.edit_reply_markup(reply_markup=None)
-    await cb.message.answer(T[lang]["welcome"], reply_markup=menu_kb(lang))
+    welcome = T[lang]["welcome"]
+    if insta_url():
+        welcome += "\n👉 " + insta_url()
+    await cb.message.answer(welcome, reply_markup=menu_kb(lang),
+                            link_preview_options=LinkPreviewOptions(is_disabled=True))
     uid = cb.from_user.id
     await state.clear()
     if not (can_ask(uid) or can_calc(uid)):  # to'lov taklifi: obuna bo'lsa 5 000, bo'lmasa 10 000
